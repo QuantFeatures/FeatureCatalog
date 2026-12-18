@@ -32,7 +32,8 @@ The 2026 dataset changes source on 2026-11-05, so its modules depend on the peri
 
 The live dataset has the 15 modules recorded from 2026-11-05 except `FundingPaid`.
 
-- `FundingPaid` is the hourly funding settlement, so it has no 10-minute files.
+- `FundingPaid` is the hourly funding settlement, so it has no 10-minute files. It covers all of 2026; use it for funding before 2026-11-05, when `FundingRate` (the predicted rate from the asset context stream) starts.
+- `LiqFlow` and `LiqStats` come from Hyperliquid's archive of node fills, where liquidations are flagged; the websocket has no liquidation stream. After 2026-11-04 they are added from the same archive, so their last day can trail the other modules; the dataset card gives their current range. They are not in the live dataset.
 - Days are consecutive, so values carried from one interval to the next, such as the previous price and tick direction, continue across midnight UTC. On 2026-11-05, where the source changes, they start fresh.
 - These datasets are published as one Parquet file per module and interval: `data/<Module>/perp.parquet` (1 hour) and `data/10min/<Module>/perp.parquet` (10 minutes); the file layout below applies to the monthly sample.
 - Live intervals are computed as each interval ends. The next day the same intervals are computed again from the full day's recording for the 2026 dataset; trade modules match exactly, and quote, funding and open-interest modules differ slightly in a few intervals a day. The 2026 dataset is the reference.
